@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delta Leathers – Entry Assessment</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg1:#fbf6ef;--bg2:#f1e3d3;--card:rgba(255,255,255,.85);--tx:#2a1d14;--mu:#85715f;--ac:#9a5a2c;--ac2:#c98b4a;--soft:#f6e8da;--bd:#e8d8c7;--ok:#2e8b57;--bad:#c0392b;--sh:0 18px 50px -18px rgba(90,50,20,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#16100b;--bg2:#241913;--card:rgba(40,29,22,.85);--tx:#f6ece2;--mu:#b3a191;--ac:#e0a066;--ac2:#f0c28d;--soft:#3a2a1f;--bd:#4a3a2d;--sh:0 18px 50px -18px #000}}
+:root[data-theme="dark"]{--bg1:#16100b;--bg2:#241913;--card:rgba(40,29,22,.85);--tx:#f6ece2;--mu:#b3a191;--ac:#e0a066;--ac2:#f0c28d;--soft:#3a2a1f;--bd:#4a3a2d;--sh:0 18px 50px -18px #000}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--tx);font:16px/1.55 "Plus Jakarta Sans",Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,var(--bg2),transparent),radial-gradient(700px 500px at -10% 110%,var(--bg2),transparent),var(--bg1);display:flex;flex-direction:column}
+.shell{max-width:760px;width:100%;margin:0 auto;padding:22px 16px 30px;flex:1}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:0 8px 20px -6px var(--ac)}
+.brand b{letter-spacing:.14em;font-size:15px;display:block}.brand small{color:var(--mu);font-size:12px;letter-spacing:.08em}
+.steps{display:flex;gap:6px;margin:0 0 18px}.steps i{flex:1;height:5px;border-radius:5px;background:var(--bd)}.steps i.on{background:linear-gradient(90deg,var(--ac2),var(--ac))}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:22px;padding:30px 26px;box-shadow:var(--sh);animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}.sub{color:var(--mu);margin:0 0 22px}
+.ico{font-size:46px;width:84px;height:84px;border-radius:24px;background:var(--soft);display:grid;place-items:center;margin-bottom:18px}
+label{font-size:12px;font-weight:700;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
+input[type=text],input[type=password],input[type=tel]{width:100%;font:inherit;color:var(--tx);background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:13px 15px;margin:6px 0 16px;outline:0;transition:.2s}
+input:focus{border-color:var(--ac);background:transparent}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:13px 26px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--ac2),var(--ac));box-shadow:0 10px 24px -10px var(--ac);transition:.18s}
+button:hover{transform:translateY(-1px)}button:disabled{opacity:.4;cursor:default;transform:none}
+button.g{background:transparent;color:var(--tx);border:1.5px solid var(--bd);box-shadow:none}
+.err{color:var(--bad);min-height:22px;font-size:14px;margin:-4px 0 10px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}.info div{background:var(--soft);border-radius:14px;padding:12px;text-align:center;font-size:13px;color:var(--mu)}.info b{display:block;font-size:22px;color:var(--tx)}
+.top{position:sticky;top:0;z-index:6;padding:10px 0 12px;background:linear-gradient(var(--bg1) 70%,transparent)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mu)}
+.tm{font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;color:var(--tx);background:var(--card);border:1px solid var(--bd);padding:6px 14px;border-radius:30px}.tm.low{background:var(--bad);color:#fff;border-color:var(--bad)}
+.bar{height:6px;background:var(--bd);border-radius:6px;margin-top:10px;overflow:hidden}.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));transition:width .3s}
+.qn{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ac);background:var(--soft);padding:5px 12px;border-radius:20px;margin-bottom:14px}
+.q{font-size:22px;font-weight:700;line-height:1.35;margin:0 0 20px}
+.o{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--tx);border:1.5px solid var(--bd);box-shadow:none;margin-bottom:11px;padding:14px 16px;font-weight:500;border-radius:14px}
+.o:hover{border-color:var(--ac);transform:translateX(3px)}.o.sel{border-color:var(--ac);background:var(--soft)}
+.o span{flex:none;width:32px;height:32px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ac)}.o.sel span{background:var(--ac);color:#fff}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.pal{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--bd)}
+.pal button{padding:7px 0;font-size:12px;border-radius:9px;background:var(--soft);color:var(--mu);box-shadow:none;font-weight:600}.pal .a{background:var(--ac);color:#fff}.pal .c{outline:2px solid var(--tx);outline-offset:1px}
+.pip{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:112px;height:84px;border-radius:16px;overflow:hidden;border:2px solid var(--ac);box-shadow:var(--sh);background:#000;z-index:9;display:none}
+.pip video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.pip em{position:absolute;left:7px;top:6px;font:700 9px/1 sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:3px 6px;border-radius:8px;font-style:normal}.pip em:before{content:"● ";color:#ff4d4d}
+.ring{position:relative;width:180px;height:180px;margin:6px auto 18px}.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring .t{stroke:var(--bd)}.ring .v{stroke:var(--ac);transition:stroke-dashoffset 1.2s ease}.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font-size:38px;line-height:1}.ring small{color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stats div{background:var(--soft);border-radius:14px;padding:14px;text-align:center;font-size:13px;color:var(--mu)}.stats b{display:block;font-size:24px;color:var(--tx)}
+.admin{margin-top:18px;font-size:14px}.hide{display:none!important}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:6px 16px 22px}footer a{color:var(--ac);cursor:pointer}
+@media(max-width:480px){.card{padding:24px 18px}h1{font-size:25px}.q{font-size:19px}.pal{grid-template-columns:repeat(8,1fr)}}
+</style></head><body>
+<div class="shell">
+<div class="brand"><div class="mark">Δ</div><div><b>DELTA LEATHERS</b><small>CANDIDATE ASSESSMENT PORTAL</small></div></div>
+<div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+
+<section class="card" id="cam"><div class="ico">📷</div><h1>Allow camera access</h1><p class="sub">Your camera must stay on during the assessment for identity verification. Click <b>Allow</b> when your browser asks.</p>
+<div class="err" id="cerr"></div><button id="cb">Allow camera &amp; continue</button></section>
+
+<section class="card hide" id="gate"><div class="ico">🔐</div><h1>Enter your entry code</h1><p class="sub">Use the code provided by the Delta Leathers HR desk.</p>
+<label>Entry code</label><input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••">
+<div class="err" id="gerr"></div><button id="go">Continue →</button></section>
+
+<section class="card hide" id="info"><h1>Your details</h1><p class="sub">Enter them exactly as on your application.</p>
+<label>Full name</label><input id="nm" type="text" autocomplete="name"><label>Phone number</label><input id="ph" type="tel">
+<div class="info"><div><b id="nq">100</b>Questions</div><div><b>50</b>Minutes</div><div><b>1</b>Attempt</div></div>
+<div class="err" id="ierr"></div><button id="st">Start assessment</button></section>
+
+<section class="hide" id="test"><div class="top"><div class="row"><span id="cnt"></span><span class="tm" id="tm">50:00</span></div><div class="bar"><b id="pb"></b></div></div>
+<div class="card"><span class="qn" id="qn"></span><div class="q" id="qt"></div><div id="op"></div>
+<div class="nav"><button class="g" id="pv">← Back</button><button id="nx">Next →</button></div><div class="pal" id="pal"></div></div></section>
+
+<section class="card hide" id="done" style="text-align:center"><h1>Assessment submitted 🎉</h1><p class="sub" id="dmsg">Thank you. Your responses have been recorded. You may now close this page.</p>
+<div class="ring"><svg width="180" height="180"><circle class="t" cx="90" cy="90" r="78"/><circle class="v" id="rv" cx="90" cy="90" r="78" stroke-dasharray="490" stroke-dashoffset="490"/></svg><div><b id="sc"></b><small id="pc"></small></div></div>
+<div class="stats"><div><b id="s1"></b>Correct</div><div><b id="s2"></b>Wrong</div><div><b id="s3"></b>Skipped</div></div><p class="sub" id="sd" style="margin:16px 0 0"></p></section>
+
+<section class="card hide admin" id="admin"><h1 style="font-size:24px">Admin · Question bank</h1>
+<p class="sub">Upload an Excel file (.xlsx). Row 1 header, then columns: <b>Question, Option A, Option B, Option C, Option D, Answer (A/B/C/D)</b>.</p>
+<input type="file" id="xf" accept=".xlsx,.xls" style="margin-bottom:12px"><div id="xmsg" class="sub"></div>
+<button id="xs" disabled>Save question bank</button> <button class="g" id="xb">Back</button></section>
+</div>
+<div class="pip" id="pip"><video id="vid" muted playsinline></video><em>LIVE</em></div>
+<footer>© 2026 Delta Leathers. All rights reserved. <a id="al" class="hide">Admin</a></footer>
+<script>
+const PIN="700423",MIN=50,$=id=>document.getElementById(id);
+const RAW=`What is the raw material for leather?|Animal hide or skin|Cotton fibre|Wood pulp|Plastic resin
+The process of converting raw hide into leather is called|Tanning|Weaving|Spinning|Moulding
+Chrome tanning mainly uses|Chromium salts|Tree bark|Fish oil|Wax
+Vegetable tanning uses|Tannins from plants|Chromium sulphate|Petrol|Chalk
+Full-grain leather retains|The natural grain surface|Only the flesh split|Synthetic coating|Nothing of the grain
+Suede is made from the|Flesh side of the hide|Outer grain surface|Hair side|Plastic film
+Leather area is usually measured in|Square feet|Litres|Kilograms|Metres per second
+"Wet blue" refers to|Chrome-tanned, unfinished leather|Dyed finished leather|Raw salted hide|Waterproof coating
+Removing hair from hides is called|Unhairing|Buffing|Embossing|Skiving
+Fleshing removes|Flesh and fat from the hide|Dye from leather|Stitching|Lining
+Pickling hides means|Acidifying them before tanning|Salting them for sale|Painting them|Drying under sun
+Crust leather is|Tanned and dried but not yet finished|Fully finished|Raw hide|Artificial leather
+Buffing the grain surface means|Lightly sanding it|Dyeing it|Cutting it|Stitching it
+Patent leather is known for|A high-gloss finish|A rough napped surface|Being very thick|Being unprocessed
+Which Kolkata area is a well-known leather hub?|Tangra|Salt Lake Sector V|Park Street|Howrah Maidan
+Bonded leather is made from|Leather fibres bonded together|A single full hide|Pure plastic|Cotton cloth
+Which condition damages leather most in storage?|Prolonged moisture and mould|Cool dry air|Ventilation|Dust-free shelves
+Skiving is|Thinning the edges of leather|Dyeing leather|Washing leather|Counting leather
+Edge painting is done to|Finish and seal cut edges|Remove hair|Tan hides|Measure thickness
+A saddle stitch is|A hand stitch using two needles|A glue bond|A machine zig-zag|A heat seal
+The gusset of a bag is|The side panel giving depth|The handle|The zip|The logo
+A major environmental concern in tanneries is|Chromium and high BOD in effluent|Excess sunlight|Quiet machines|Paper waste
+Leather exports from India are promoted by|Council for Leather Exports|Reserve Bank of India|SEBI|NASA
+Scratches or branding marks on a hide are called|Grain defects|Dye lots|Gussets|Linings
+Embossing means|Pressing a pattern onto leather|Removing hair|Soaking hides|Weighing hides
+A topcoat on leather is for|Protecting the surface|Removing colour|Increasing weight|Tanning
+Buffalo hide is generally|Thicker and coarser than goat skin|Thinner than kidskin|Always transparent|Not leather
+Nappa leather is commonly made from|Sheep or goat skin|Glass|Rubber|Paper
+Lining in a bag or shoe is|The inside covering|The outer coat|The sole|The buckle
+Finished leather should be stored in|A cool, dry, ventilated place|A damp basement|Direct sunlight|A hot closed van
+Quality check before dispatch is called|Final inspection|Tanning|Pickling|Fleshing
+Aniline dye is valued because it|Lets the natural grain show|Hides all grain|Adds weight|Makes leather stiff
+Genuine leather labelling means the product|Contains real leather|Is plastic|Is always full-grain|Is bonded cloth
+Which tool measures leather thickness?|Thickness gauge|Thermometer|Barometer|Voltmeter
+MIS stands for|Management Information System|Main Internal Store|Manual Invoice Sheet|Money In Stock
+An invoice is|A bill listing goods and amount due|A job application|A leave letter|A shipping label
+GST stands for|Goods and Services Tax|General Sales Tariff|Government Stock Tax|Gross Service Total
+A purchase order is issued by the|Buyer|Seller|Courier|Bank clerk
+A packing list shows|Items and quantities packed|Employee salaries|Bank balance|Tax rates
+Which Excel function adds numbers?|SUM|ADD|PLUS|TOTALIZE
+Which Excel function looks up a value in a table column?|VLOOKUP|VLOCK|SORTUP|FINDSUM
+Ctrl+S is used to|Save|Print|Close|Copy
+Ctrl+Z is used to|Undo|Redo|Paste|Bold
+Every Excel formula begins with|=|#|@|&
+Ctrl+P is the shortcut for|Print|Paste|Preview|Protect
+Ctrl+B in MS Word|Makes text bold|Opens a new file|Breaks the page|Backs up the file
+The default Word file extension is|.docx|.xlsx|.pdf|.exe
+The default Excel file extension is|.xlsx|.docx|.mp3|.png
+Petty cash is kept for|Small day-to-day expenses|Large asset purchases|Annual tax|Loan repayment
+A credit note is issued when|Goods are returned or price is reduced|Goods are ordered|Salary is paid|A visitor arrives
+A stock register records|Inward and outward stock|Staff attendance only|Bank loans|Emails
+FIFO stands for|First In First Out|Fast In Fast Out|Final Input Final Output|First Item For Office
+In email, "Bcc" means|Recipients hidden from others|Big copy of content|Basic cover copy|Backup copy of calendar
+The paperclip icon in email means|Attachment|Delete|Spam|Reply
+Attendance records are mainly used for|Payroll and discipline|Painting|Tanning|Packing
+PF stands for|Provident Fund|Petty Fund|Payment Form|Private Fee
+ESI stands for|Employees' State Insurance|Export Sales Invoice|Electronic Stock Index|Extra Service Income
+An e-way bill is needed for|Movement of goods above the threshold value|Hiring staff|Opening a bank|Paying rent
+A bill of lading is a|Shipping document|Salary slip|Tax return|Leave form
+A delivery challan accompanies|Goods being moved|Employee ID|Bank cheque|Visitor pass
+Reconciliation means|Matching two sets of records|Deleting records|Printing records|Hiding records
+A data backup is|A copy stored for recovery|A deleted file|A virus|A password
+A strong password contains|Letters, numbers and symbols|Only your name|Only 1234|Your date of birth
+Phishing is|Fake messages meant to steal information|A fishing sport|A printer fault|A backup method
+PDF stands for|Portable Document Format|Printed Data File|Personal Digital Folder|Public Document Form
+Alt+Tab is used to|Switch between open windows|Shut down|Delete a file|Zoom in
+Which is a good filing practice?|Label and file documents in order|Stack papers randomly|Keep originals at home|Discard old invoices at once
+What is 15% of 200?|30|20|35|15
+What is 12 × 12?|144|124|132|122
+What is 25% of 480?|120|100|140|96
+Cost price 400, selling price 500. Profit percentage is|25%|20%|10%|15%
+The average of 10, 20 and 30 is|20|15|25|30
+How many items are in a dozen?|12|10|6|24
+1 metre equals|100 cm|10 cm|1000 cm|50 cm
+1 kilogram equals|1000 g|100 g|10 g|500 g
+Next number: 2, 4, 8, 16, ...|32|24|30|20
+LCM of 4 and 6 is|12|24|10|2
+Square root of 81 is|9|8|7|11
+3/4 as a percentage is|75%|34%|60%|80%
+7 × 8 =|56|54|48|64
+10% discount on ₹1000 means you pay|₹900|₹990|₹800|₹1100
+Perimeter of a square with side 5 is|20|25|10|15
+Area of a rectangle 6 × 4 is|24|10|20|30
+Simple interest on ₹1000 at 10% for 2 years is|₹200|₹100|₹210|₹20
+Days in a leap year|366|365|364|360
+Best extinguisher type for electrical fires|CO₂|Water|Foam on live wire|Sand bucket only
+PPE for protecting hands is|Gloves|Helmet|Goggles|Ear plugs
+A green safety sign usually indicates|Safe condition or first aid|Danger|Fire hazard|Prohibition
+When the fire alarm sounds you should|Evacuate calmly by the exit|Keep working|Hide in a room|Use the lift
+A wet floor sign warns of|Slippery floor|Loud noise|Hot surface|Low ceiling
+Opposite of "import" is|Export|Report|Support|Transport
+Synonym of "punctual" is|On time|Late|Careless|Slow
+On a business call you should|Greet politely and speak clearly|Answer rudely|Stay silent|Eat while talking
+If you find an error in a report you should|Inform your supervisor and correct it|Ignore it|Hide it|Delete the report
+The first step of 5S is|Sort|Shine|Sustain|Stop
+Confidential company data should be|Kept private and secure|Shared on social media|Left on desks|Sent to anyone
+Which is a good workplace habit?|Arrive on time and keep records accurate|Skip records|Leave work unfinished|Ignore rules
+A "lot number" on leather rolls helps in|Traceability|Colouring|Soaking|Cooking
+Stock shortage found in count should be|Reported and investigated|Hidden|Ignored|Adjusted secretly
+A "hide" in the leather trade usually means the skin of a|Large animal such as cow or buffalo|Small bird|Fish|Insect`;
+const BUILTIN=RAW.split("\n").map((l,i)=>{const p=l.split("|"),t=p.slice(2),s=(i*7+3)%4;t.splice(s,0,p[1]);return{q:p[0],o:t,a:s}});
+let Q=BUILTIN,ans=[],cur=0,left=MIN*60,tick,info={},db=null,uid="anon",sent=false,stream,staged=null;
+const IDS=["cam","gate","info","test","done","admin"];
+function show(id){IDS.forEach(x=>$(x).classList.toggle("hide",x!==id));const n=Math.max(0,["cam","gate","info","test"].indexOf(id));[...$("steps").children].forEach((e,i)=>e.classList.toggle("on",id==="done"||id==="admin"?id==="done":i<=n));$("steps").classList.toggle("hide",id==="admin")}
+(async()=>{try{db=await claude.use("db");const u=await claude.use("user");if(u){uid=await u.id();if(await u.isOwner())$("al").classList.remove("hide")}}catch(e){}})();
+async function cam(){$("cerr").textContent="";try{if(!navigator.mediaDevices)throw 0;stream=await navigator.mediaDevices.getUserMedia({video:{width:320,height:240,facingMode:"user"},audio:false});$("vid").srcObject=stream;await $("vid").play();$("pip").style.display="block";show("gate")}catch(e){$("cerr").textContent="Camera access is required. Please allow the camera in your browser (lock icon in the address bar), then press the button again."}}
+$("cb").onclick=cam;show("cam");cam();
+function snap(){try{const v=$("vid"),c=document.createElement("canvas");c.width=200;c.height=150;c.getContext("2d").drawImage(v,0,0,200,150);return c.toDataURL("image/jpeg",.5)}catch(e){return""}}
+$("go").onclick=()=>{if($("code").value.trim()===PIN){loadQ();show("info")}else $("gerr").textContent="Invalid entry code. Please check and try again."};
+$("code").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+async function loadQ(){try{if(db){const s=await db.doc("config/questions").get();if(s.exists&&s.data().items&&s.data().items.length)Q=s.data().items}}catch(e){}$("nq").textContent=Q.length}
+$("st").onclick=async()=>{const n=$("nm").value.trim(),p=$("ph").value.trim();if(n.length<3||p.replace(/\D/g,"").length<8){$("ierr").textContent="Enter your full name and a valid phone number.";return}
+if(!stream||!stream.active){$("ierr").textContent="Camera is off. Please reload and allow camera.";return}
+$("st").disabled=true;try{if(db){const s=await db.doc("results/"+uid).get();if(s.exists){$("ierr").textContent="An attempt has already been recorded for this account.";$("st").disabled=false;return}}}catch(e){}
+info={name:n,phone:p,startedAt:Date.now(),photoStart:snap()};ans=Array(Q.length).fill(-1);cur=0;show("test");render();tick=setInterval(()=>{left--;clock();if(left<=0)finish(true)},1000);clock()};
+function clock(){const m=Math.max(0,left),t=$("tm");t.textContent=String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0");t.classList.toggle("low",m<300)}
+function render(){const x=Q[cur],d=ans.filter(a=>a>=0).length;$("cnt").textContent=`${d} of ${Q.length} answered`;$("pb").style.width=(d/Q.length*100)+"%";$("qn").textContent=`QUESTION ${cur+1} / ${Q.length}`;$("qt").textContent=x.q;
+const op=$("op");op.innerHTML="";x.o.forEach((t,i)=>{const b=document.createElement("button");b.className="o"+(ans[cur]===i?" sel":"");const k=document.createElement("span");k.textContent="ABCD"[i];const v=document.createElement("div");v.textContent=t;b.append(k,v);b.onclick=()=>{ans[cur]=i;render()};op.append(b)});
+$("pv").disabled=cur===0;$("nx").textContent=cur===Q.length-1?"Submit ✓":"Next →";
+const pal=$("pal");pal.innerHTML="";Q.forEach((_,i)=>{const b=document.createElement("button");b.textContent=i+1;b.className=(ans[i]>=0?"a ":"")+(i===cur?"c":"");b.onclick=()=>{cur=i;render()};pal.append(b)})}
+$("pv").onclick=()=>{cur--;render()};
+$("nx").onclick=()=>{if(cur<Q.length-1){cur++;render()}else{const un=ans.filter(a=>a<0).length;if(!un||confirm(un+" question(s) unanswered. Submit anyway?"))finish(false)}};
+document.addEventListener("keydown",e=>{if($("test").classList.contains("hide"))return;const k="abcd".indexOf(e.key.toLowerCase());if(k>=0&&k<Q[cur].o.length){ans[cur]=k;render()}else if(e.key==="ArrowRight"&&cur<Q.length-1){cur++;render()}else if(e.key==="ArrowLeft"&&cur>0){cur--;render()}});
+async function finish(auto){if(sent)return;sent=true;clearInterval(tick);const photoEnd=snap();const ok=ans.reduce((s,a,i)=>s+(a===Q[i].a?1:0),0),sk=ans.filter(a=>a<0).length,tot=Q.length,used=MIN*60-left;
+show("done");$("sc").textContent=ok+"/"+tot;$("pc").textContent=Math.round(ok/tot*100)+"%";$("s1").textContent=ok;$("s2").textContent=tot-ok-sk;$("s3").textContent=sk;
+setTimeout(()=>$("rv").style.strokeDashoffset=490*(1-ok/tot),80);$("sd").textContent=`Time used: ${Math.floor(used/60)} min ${used%60} s`+(auto?" · Time expired, auto-submitted":"");
+if(stream)stream.getTracks().forEach(t=>t.stop());$("pip").style.display="none";
+const rec={name:info.name,phone:info.phone,score:ok,total:tot,answers:ans,startedAt:info.startedAt,submittedAt:Date.now(),secondsUsed:used,auto,photoStart:info.photoStart,photoEnd};
+try{if(!db)throw 0;await db.doc("results/"+uid).set(rec)}catch(e){$("dmsg").textContent="Submitted, but your result could not be saved online. Please inform the HR desk."}}
+// ---- admin: Excel question bank
+$("al").onclick=()=>show("admin");$("xb").onclick=()=>show(stream&&stream.active?"gate":"cam");
+$("xf").onchange=async e=>{staged=null;$("xs").disabled=true;const f=e.target.files[0];if(!f)return;try{const wb=XLSX.read(await f.arrayBuffer()),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1}),items=[];
+rows.forEach(r=>{const q=String(r[0]||"").trim(),o=[1,2,3,4].map(i=>String(r[i]==null?"":r[i]).trim()),a="ABCD".indexOf(String(r[5]||"").trim().toUpperCase());if(q&&o.every(Boolean)&&a>=0)items.push({q,o,a})});
+if(!items.length)throw 0;staged=items;$("xmsg").textContent=items.length+" valid questions found. Press Save to publish them.";$("xs").disabled=false}catch(x){$("xmsg").textContent="Could not read questions. Check the column order and Answer letters (A–D)."}};
+$("xs").onclick=async()=>{try{await db.doc("config/questions").set({items:staged,count:staged.length,updatedAt:Date.now()});Q=staged;$("xmsg").textContent="Saved. "+staged.length+" questions are now live."}catch(e){$("xmsg").textContent="Save failed. Only the page owner/admin can save."}};
+</script></body></html>
